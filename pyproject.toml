@@ -1,0 +1,25 @@
+[project]
+name = "resilient-ai-data-pipeline"
+version = "1.0.0"
+description = "Resumable web/document extraction with Pydantic validation, Claude enrichment and Excel reports."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF"]
+ignore = [
+    "RUF001",  # non-ASCII in strings is intentional (€, £, …)
+    "S608",    # SQL is built from constants only, values are always bound parameters
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S108"]
